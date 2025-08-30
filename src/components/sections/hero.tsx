@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 import { AnimatedGridBackground } from "@/components/animated-grid-background";
+import { NarutoBackground } from '@/components/naruto-background';
+import { useNarutoTheme } from '@/hooks/use-naruto-theme';
 
 const Typewriter = ({ text, delay = 100 }: { text: string; delay?: number }) => {
   const [currentText, setCurrentText] = useState('');
@@ -33,9 +35,11 @@ const Typewriter = ({ text, delay = 100 }: { text: string; delay?: number }) => 
 };
 
 export function HeroSection() {
+  const { isNarutoTheme } = useNarutoTheme();
+
   return (
     <section id="home" className="relative h-[90vh] min-h-[600px] w-full">
-      <AnimatedGridBackground />
+      {isNarutoTheme ? <NarutoBackground /> : <AnimatedGridBackground />}
       <div className="section-container flex h-full flex-col items-center justify-center text-center">
         <div className="animate-fade-in">
           <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">

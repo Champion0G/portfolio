@@ -2,9 +2,12 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { Code2, Menu } from "lucide-react";
+import { Code2, Menu, Sparkles } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { useNarutoTheme } from "@/hooks/use-naruto-theme";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -16,6 +19,7 @@ const navLinks = [
 
 export function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const { isNarutoTheme, setIsNarutoTheme } = useNarutoTheme();
   
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -37,7 +41,16 @@ export function Header() {
             ))}
           </nav>
         </div>
-        <div className="flex flex-1 items-center justify-end space-x-2">
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <div className="hidden md:flex items-center space-x-2">
+            <Sparkles className="h-5 w-5 text-primary" />
+            <Label htmlFor="naruto-mode">Naruto Mode</Label>
+            <Switch
+              id="naruto-mode"
+              checked={isNarutoTheme}
+              onCheckedChange={setIsNarutoTheme}
+            />
+          </div>
           <div className="hidden md:block">
             <ThemeToggle />
           </div>
@@ -62,7 +75,16 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-auto pb-4">
+                <div className="mt-auto pb-4 space-y-4">
+                   <div className="flex items-center space-x-2">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <Label htmlFor="naruto-mode-mobile">Naruto Mode</Label>
+                    <Switch
+                      id="naruto-mode-mobile"
+                      checked={isNarutoTheme}
+                      onCheckedChange={setIsNarutoTheme}
+                    />
+                  </div>
                   <ThemeToggle />
                 </div>
               </div>
