@@ -10,24 +10,35 @@ type NarutoThemeContextType = {
 const NarutoThemeContext = createContext<NarutoThemeContextType | undefined>(undefined);
 
 export function NarutoThemeProvider({ children }: { children: ReactNode }) {
-  const [isNarutoTheme, setIsNarutoThemeState] = useState<boolean>(() => {
-     if (typeof window === 'undefined') {
-      return false;
-    }
-    const saved = localStorage.getItem("naruto-theme");
-    return saved !== null ? JSON.parse(saved) : false;
-  });
+  const [isNarutoTheme, setIsNarutoThemeState] = useState<boolean>(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("naruto-theme", JSON.stringify(isNarutoTheme));
-  }, [isNarutoTheme]);
+    setIsMounted(true);
+    const saved = localStorage.getItem("naruto-theme");
+    if (saved !== null) {
+      setIsNarutoThemeState(JSON.parse(saved));
+    }
+  }, []);
+
+
+  useEffect(() => {
+    if(isMounted) {
+      localStorage.setItem("naruto-theme", JSON.stringify(isNarutoTheme));
+    }
+  }, [isNarutoTheme, isMounted]);
 
   const setIsNarutoTheme = (value: boolean) => {
     setIsNarutoThemeState(value);
   }
 
+  const value = {
+    isNarutoTheme: isMounted ? isNarutoTheme : false,
+    setIsNarutoTheme,
+  }
+
   return (
-    <NarutoThemeContext.Provider value={{ isNarutoTheme, setIsNarutoTheme }}>
+    <NarutoThemeContext.Provider value={value}>
       {children}
     </NarutoThemeContext.Provider>
   );
