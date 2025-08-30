@@ -20,7 +20,7 @@ const timelineEvents = [
     title: "Won 'Best UI' at Local Hackathon",
     description: "Led a team to design and build a winning project, praised for its intuitive and visually appealing user interface.",
   },
-_B {
+  {
     icon: <GraduationCap />,
     date: "2016 - 2020",
     title: "B.S. in Computer Science - University of Technology",

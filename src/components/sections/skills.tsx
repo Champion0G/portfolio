@@ -4,7 +4,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { evaluateSkillProficiency, type EvaluateSkillProficiencyOutput } from "@/ai/flows/evaluate-skill-proficiency";
+import { type EvaluateSkillProficiencyOutput } from "@/ai/flows/evaluate-skill-proficiency";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Sparkles } from "lucide-react";
+import { handleSkillEvaluation } from "@/ai/actions/handle-skill-evaluation";
 
 type Skill = {
   name: string;
@@ -34,17 +35,6 @@ const formSchema = z.object({
     message: "Description must be at least 50 characters.",
   }),
 });
-
-async function handleSkillEvaluation(values: z.infer<typeof formSchema>) {
-  "use server";
-  try {
-    const result = await evaluateSkillProficiency(values);
-    return result;
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-}
 
 export function SkillsSection() {
   const [skills, setSkills] = useState<Skill[]>(initialSkills);

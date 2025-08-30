@@ -1,8 +1,9 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/componentsui/badge";
+import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import Image from "next/image";
 import { Github, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const projects = [
   {
@@ -82,7 +83,7 @@ export function ProjectsSection() {
                   <Link href={project.live} target="_blank">
                     <ExternalLink className="mr-2 h-4 w-4" />
                     Live Demo
-                  </Link>_B
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>
