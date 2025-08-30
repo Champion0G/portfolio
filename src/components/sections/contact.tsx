@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/contact-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail, Twitter, Phone } from "lucide-react";
 import Link from "next/link";
 
 export function ContactSection() {
@@ -17,9 +17,13 @@ export function ContactSection() {
                 <CardDescription>You can reach me through these channels.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <a href="mailto:contact@johndoe.com" className="flex items-center gap-4 group">
+                <a href="mailto:ayushkumar1601@gmail.com" className="flex items-center gap-4 group">
                   <Mail className="h-6 w-6 text-primary" />
-                  <span className="text-muted-foreground group-hover:text-foreground transition-colors">contact@johndoe.com</span>
+                  <span className="text-muted-foreground group-hover:text-foreground transition-colors">ayushkumar1601@gmail.com</span>
+                </a>
+                <a href="tel:+917596903008" className="flex items-center gap-4 group">
+                  <Phone className="h-6 w-6 text-primary" />
+                  <span className="text-muted-foreground group-hover:text-foreground transition-colors">+91 75969 03008</span>
                 </a>
                  <div className="flex pt-4 items-center gap-4">
                   <Link href="#" aria-label="Github">

@@ -39,10 +39,10 @@ export function HeroSection() {
       <div className="section-container flex h-full flex-col items-center justify-center text-center">
         <div className="animate-fade-in">
           <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-            <Typewriter text="Hi, I'm John Doe." />
+            <Typewriter text="Hi, I'm Ayush Kumar Singh." />
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground md:text-xl">
-            A passionate Full Stack Developer creating modern and responsive web applications.
+             A highly motivated and detail-oriented computer science student specializing in IoT, Cybersecurity, and Blockchain.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg" className="font-bold">

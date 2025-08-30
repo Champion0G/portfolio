@@ -3,22 +3,16 @@ import Image from "next/image";
 
 const certifications = [
   {
-    name: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
+    name: "Full Stack Web Development",
+    issuer: "Online Course",
     image: "https://picsum.photos/100/100?random=5",
-    imageHint: "cloud logo",
+    imageHint: "web development",
   },
   {
-    name: "Google Professional Machine Learning Engineer",
-    issuer: "Google",
+    name: "Smart India Hackathon (SIH) Participant",
+    issuer: "Government of India",
     image: "https://picsum.photos/100/100?random=6",
-    imageHint: "machine learning"
-  },
-  {
-    name: "Deep Learning Specialization",
-    issuer: "Coursera",
-    image: "https://picsum.photos/100/100?random=7",
-    imageHint: "education logo"
+    imageHint: "hackathon logo"
   },
 ];
 
@@ -26,7 +20,7 @@ export function CertificationsSection() {
   return (
     <section id="certifications" className="py-16 lg:py-24 bg-secondary">
       <div className="section-container">
-        <h2 className="section-heading">Certifications & Awards</h2>
+        <h2 className="section-heading">Achievements & Certifications</h2>
         <p className="section-subheading">Recognitions of my dedication to continuous learning and professional development.</p>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, index) => (

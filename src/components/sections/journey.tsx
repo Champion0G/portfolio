@@ -1,30 +1,30 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Briefcase, GraduationCap, Trophy } from "lucide-react";
+import { Briefcase, GraduationCap, Trophy, Users } from "lucide-react";
 
 const timelineEvents = [
-  {
-    icon: <Briefcase />,
-    date: "2022 - Present",
-    title: "Full Stack Developer - Tech Corp",
-    description: "Developing and maintaining web applications using React, Node.js, and AWS. Collaborated with cross-functional teams to deliver high-quality software.",
+    {
+    icon: <Users />,
+    date: "Present",
+    title: "Lead, Game Dev Community - 'Ignatius'",
+    description: "Managing game development events and community-building activities.",
   },
   {
     icon: <Briefcase />,
-    date: "2020 - 2022",
-    title: "Junior Frontend Developer - Web Solutions Inc.",
-    description: "Built responsive user interfaces and interactive features for various client websites using HTML, CSS, JavaScript, and React.",
+    date: "2024",
+    title: "Smart India Hackathon (SIH) Participation",
+    description: "Contributed to feasibility analysis and API integration for a health data management system. Collaborated with a cross-functional team to develop a strategic solution.",
   },
-  {
-    icon: <Trophy />,
-    date: "2021",
-    title: "Won 'Best UI' at Local Hackathon",
-    description: "Led a team to design and build a winning project, praised for its intuitive and visually appealing user interface.",
+    {
+    icon: <Users />,
+    date: "Ongoing",
+    title: "Community Volunteering",
+    description: "Assisted in organizing college tech events and hackathons, and offline workshops.",
   },
   {
     icon: <GraduationCap />,
-    date: "2016 - 2020",
-    title: "B.S. in Computer Science - University of Technology",
-    description: "Gained a strong foundation in computer science principles, algorithms, and software engineering practices.",
+    date: "2022 - 2026",
+    title: "B.Tech in Computer Science - Sister Nivedita University",
+    description: "Specializing in IoT, Cybersecurity & Blockchain.",
   },
 ];
 

@@ -9,8 +9,8 @@ import { ScrollProgressBar } from '@/components/scroll-progress-bar';
 
 
 export const metadata: Metadata = {
-  title: 'Portfolio Pro',
-  description: 'A professional portfolio to showcase skills and projects.',
+  title: 'Ayush Kumar Singh - Portfolio',
+  description: 'The professional portfolio for Ayush Kumar Singh, a developer specializing in IoT, Cybersecurity, and Blockchain.',
 };
 
 export default function RootLayout({

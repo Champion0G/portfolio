@@ -3,11 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap } from "lucide-react";
 
-const skills = ["React", "Next.js", "TypeScript", "Node.js", "Python", "GraphQL", "PostgreSQL", "Docker", "AWS", "Figma"];
+const skills = ["C/C++", "JavaScript", "Python", "React.js", "React Native", "Node.js", "Express.js", "MongoDB", "MySQL", "Git", "Postman", "Expo"];
 const education = {
-  institution: "University of Technology",
-  degree: "B.S. in Computer Science",
-  duration: "2016-2020",
+  institution: "Sister Nivedita University, Kolkata",
+  degree: "B.Tech, Computer Science (IoT, Cybersecurity & Blockchain)",
+  duration: "Expected Graduation: 2026",
 };
 
 export function AboutSection() {
@@ -15,13 +15,13 @@ export function AboutSection() {
     <section id="about" className="py-16 lg:py-24 bg-secondary">
       <div className="section-container">
         <h2 className="section-heading">About Me</h2>
-        <p className="section-subheading">A little bit about my background, skills, and education.</p>
+        <p className="section-subheading">A highly motivated and detail-oriented computer science student specializing in IoT, Cybersecurity, and Blockchain.</p>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           <Card className="md:col-span-1 flex flex-col items-center text-center animate-fade-in">
             <CardHeader>
               <Image
                 src="https://picsum.photos/160/160"
-                alt="John Doe"
+                alt="Ayush Kumar Singh"
                 width={160}
                 height={160}
                 className="rounded-full mx-auto border-4 border-primary shadow-lg transition-transform duration-300 hover:scale-105"
@@ -29,7 +29,7 @@ export function AboutSection() {
               />
             </CardHeader>
             <CardContent>
-              <h3 className="text-2xl font-bold font-headline">John Doe</h3>
+              <h3 className="text-2xl font-bold font-headline">Ayush Kumar Singh</h3>
               <p className="text-muted-foreground">Full Stack Developer</p>
             </CardContent>
           </Card>
@@ -42,7 +42,7 @@ export function AboutSection() {
                 {skills.map(skill => <Badge key={skill} variant="secondary" className="text-base px-3 py-1">{skill}</Badge>)}
               </div>
               <p className="mt-6 text-muted-foreground">
-                I am a lifelong learner, always eager to pick up new technologies and improve my skill set. My passion for development drives me to build efficient, scalable, and user-friendly applications.
+                Passionate about research and innovation, particularly in secure systems, AI applications, and human-computer interaction. Eager to contribute to cutting-edge research projects.
               </p>
             </CardContent>
           </Card>

@@ -23,7 +23,7 @@ export function Header() {
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Code2 className="h-6 w-6 text-primary" />
-            <span className="font-bold sm:inline-block font-headline">Portfolio Pro</span>
+            <span className="font-bold sm:inline-block font-headline">Ayush Kumar Singh</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm">
             {navLinks.map((link) => (

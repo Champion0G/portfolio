@@ -23,11 +23,11 @@ type Skill = {
 };
 
 const initialSkills: Skill[] = [
-  { name: "React & Next.js", proficiency: 0, description: "Developed several large-scale applications using Next.js with server components, optimizing for performance and SEO. Experienced with state management using Zustand and Context API.", evaluation: null },
-  { name: "TypeScript", proficiency: 0, description: "Utilized TypeScript in all recent projects to ensure type safety and improve code quality. Confident in creating complex types and interfaces.", evaluation: null },
-  { name: "Node.js (Express/Fastify)", proficiency: 0, description: "Built RESTful APIs and microservices with Express and Fastify, integrating with databases like PostgreSQL and MongoDB.", evaluation: null },
-  { name: "Database Management (SQL/NoSQL)", proficiency: 0, description: "Designed database schemas, wrote complex SQL queries, and optimized database performance. Experience with both relational (PostgreSQL) and NoSQL (MongoDB) databases.", evaluation: null },
-  { name: "DevOps (Docker/CI/CD)", proficiency: 0, description: "Containerized applications using Docker and set up CI/CD pipelines with GitHub Actions for automated testing and deployment.", evaluation: null },
+  { name: "React.js & React Native", proficiency: 0, description: "Experienced in building dynamic and responsive user interfaces for web and mobile applications.", evaluation: null },
+  { name: "Node.js & Express.js", proficiency: 0, description: "Proficient in building robust and scalable server-side applications and RESTful APIs.", evaluation: null },
+  { name: "MongoDB & MySQL", proficiency: 0, description: "Skilled in designing database schemas and managing both NoSQL and SQL databases.", evaluation: null },
+  { name: "AI & Machine Learning", proficiency: 0, description: "Developed and integrated AI-driven solutions, including image processing and real-time simulations.", evaluation: null },
+  { name: "Cybersecurity & Blockchain", proficiency: 0, description: "Strong foundational knowledge in secure systems, and blockchain technologies.", evaluation: null },
 ];
 
 const formSchema = z.object({
