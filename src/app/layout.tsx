@@ -6,7 +6,6 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { GlowingCursor } from '@/components/glowing-cursor';
 import { ScrollProgressBar } from '@/components/scroll-progress-bar';
-import { NarutoThemeProvider } from '@/hooks/use-naruto-theme';
 
 
 export const metadata: Metadata = {
@@ -34,16 +33,14 @@ export default function RootLayout({
           enableSystem
           storageKey="portfolio-pro-theme"
         >
-          <NarutoThemeProvider>
-            <GlowingCursor />
-            <ScrollProgressBar />
-            <div className="relative flex min-h-dvh flex-col bg-background">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
-            <Toaster />
-          </NarutoThemeProvider>
+          <GlowingCursor />
+          <ScrollProgressBar />
+          <div className="relative flex min-h-dvh flex-col bg-background">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

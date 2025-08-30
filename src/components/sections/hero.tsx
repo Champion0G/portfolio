@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 import { AnimatedGridBackground } from "@/components/animated-grid-background";
 import { NarutoBackground } from '@/components/naruto-background';
-import { useNarutoTheme } from '@/hooks/use-naruto-theme';
 
 const Typewriter = ({ text, delay = 100 }: { text: string; delay?: number }) => {
   const [currentText, setCurrentText] = useState('');
@@ -35,7 +34,35 @@ const Typewriter = ({ text, delay = 100 }: { text: string; delay?: number }) => 
 };
 
 export function HeroSection() {
-  const { isNarutoTheme } = useNarutoTheme();
+  const [isNarutoTheme, setIsNarutoTheme] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (
+          mutation.type === 'attributes' &&
+          mutation.attributeName === 'data-naruto-theme'
+        ) {
+          const narutoThemeValue = (mutation.target as HTMLElement).dataset.narutoTheme === 'true';
+          setIsNarutoTheme(narutoThemeValue);
+        }
+      });
+    });
+
+    observer.observe(document.body, { attributes: true });
+
+    // Initial check
+    const currentTheme = document.body.dataset.narutoTheme === 'true';
+    setIsNarutoTheme(currentTheme);
+
+    return () => observer.disconnect();
+  }, []);
+
+  if (!isMounted) {
+    return <section id="home" className="relative h-[90vh] min-h-[600px] w-full"></section>;
+  }
 
   return (
     <section id="home" className="relative h-[90vh] min-h-[600px] w-full">

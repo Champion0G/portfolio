@@ -4,8 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Code2, Menu, Sparkles } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useState } from "react";
-import { useNarutoTheme } from "@/hooks/use-naruto-theme";
+import { useEffect, useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 
@@ -19,8 +18,32 @@ const navLinks = [
 
 export function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const { isNarutoTheme, setIsNarutoTheme } = useNarutoTheme();
-  
+  const [isNarutoTheme, setIsNarutoTheme] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const savedTheme = localStorage.getItem("naruto-theme");
+    if (savedTheme !== null) {
+      setIsNarutoTheme(JSON.parse(savedTheme));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isMounted) {
+      localStorage.setItem("naruto-theme", JSON.stringify(isNarutoTheme));
+      document.body.dataset.narutoTheme = isNarutoTheme.toString();
+    }
+  }, [isNarutoTheme, isMounted]);
+
+  if (!isMounted) {
+    return (
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 max-w-screen-2xl items-center"></div>
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center">
