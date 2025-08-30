@@ -32,8 +32,12 @@ export function NarutoThemeProvider({ children }: { children: ReactNode }) {
     setIsNarutoThemeState(value);
   }
 
+  if (!isMounted) {
+    return null;
+  }
+
   const value = {
-    isNarutoTheme: isMounted ? isNarutoTheme : false,
+    isNarutoTheme,
     setIsNarutoTheme,
   }
 
