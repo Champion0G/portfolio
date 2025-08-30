@@ -6,7 +6,7 @@ import { ArrowDown } from "lucide-react";
 import { AnimatedGridBackground } from "@/components/animated-grid-background";
 
 const Typewriter = ({ text, delay = 100 }: { text: string; delay?: number }) => {
-  const [currentText, setCurrentText]_useState('');
+  const [currentText, setCurrentText] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isClient, setIsClient] = useState(false);
 
