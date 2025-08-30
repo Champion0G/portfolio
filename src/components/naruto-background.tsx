@@ -2,11 +2,11 @@
 
 import React, { useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from 'next-themes';
 
 export const NarutoBackground = ({ className }: { className?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -79,7 +79,7 @@ export const NarutoBackground = ({ className }: { className?: string }) => {
 
       if (mouse.x !== -1 && mouse.y !== -1) {
         const particleCount = 2;
-        const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = resolvedTheme === 'dark';
         const color = isDark ? `hsl(275, 100%, 70%)` : `hsl(275, 100%, 45%)`;
         for (let i = 0; i < particleCount; i++) {
           particles.push(new Particle(mouse.x, mouse.y, color));
@@ -108,7 +108,7 @@ export const NarutoBackground = ({ className }: { className?: string }) => {
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [theme]);
+  }, [resolvedTheme]);
 
   return (
     <div
