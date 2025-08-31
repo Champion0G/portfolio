@@ -19,7 +19,7 @@ const projects = [
     title: "Map Interface for Hoarding Display",
     description: "A map-based app displaying hoardings around users and in any specific location in real-time. Which can be used by advertisers to find hoardings available to display their ads.",
     image: "https://picsum.photos/600/400?random=2",
-    imageHint: "map interface",
+    imageHint: "map advertising",
     tags: ["React Native", "Expo", "Google Maps API"],
     live: "#",
     github: "#",
