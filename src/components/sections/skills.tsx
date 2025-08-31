@@ -1,156 +1,90 @@
 "use client";
 
-import { useState } from "react";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { type EvaluateSkillProficiencyOutput } from "@/ai/flows/evaluate-skill-proficiency";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { Loader2, Sparkles } from "lucide-react";
-import { handleSkillEvaluation } from "@/ai/actions/handle-skill-evaluation";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CPlusPlusLogo } from "@/components/icons/cplusplus-logo";
+import { JavascriptLogo } from "@/components/icons/javascript-logo";
+import { PythonLogo } from "@/components/icons/python-logo";
+import { ReactLogo } from "@/components/icons/react-logo";
+import { NodeLogo } from "@/components/icons/node-logo";
+import { MongoDbLogo } from "@/components/icons/mongodb-logo";
+import { MySqlLogo } from "@/components/icons/mysql-logo";
+import { GitLogo } from "@/components/icons/git-logo";
+import { PostmanLogo } from "@/components/icons/postman-logo";
+import { ExpoLogo } from "@/components/icons/expo-logo";
 
-type Skill = {
-  name: string;
-  proficiency: number;
-  description: string;
-  evaluation: EvaluateSkillProficiencyOutput | null;
-};
-
-const initialSkills: Skill[] = [
-  { name: "React.js & React Native", proficiency: 0, description: "Experienced in building dynamic and responsive user interfaces for web and mobile applications.", evaluation: null },
-  { name: "Node.js & Express.js", proficiency: 0, description: "Proficient in building robust and scalable server-side applications and RESTful APIs.", evaluation: null },
-  { name: "MongoDB & MySQL", proficiency: 0, description: "Skilled in designing database schemas and managing both NoSQL and SQL databases.", evaluation: null },
-  { name: "AI & Machine Learning", proficiency: 0, description: "Developed and integrated AI-driven solutions, including image processing and real-time simulations.", evaluation: null },
-  { name: "Cybersecurity & Blockchain", proficiency: 0, description: "Strong foundational knowledge in secure systems, and blockchain technologies.", evaluation: null },
+const skills = [
+  {
+    name: "C/C++",
+    icon: <CPlusPlusLogo className="h-12 w-12" />,
+    description: "Solid foundation in object-oriented programming and data structures.",
+  },
+  {
+    name: "JavaScript",
+    icon: <JavascriptLogo className="h-12 w-12" />,
+    description: "Proficient in modern JavaScript (ES6+) for building interactive web applications.",
+  },
+  {
+    name: "Python",
+    icon: <PythonLogo className="h-12 w-12" />,
+    description: "Experience in using Python for scripting and back-end development.",
+  },
+  {
+    name: "React & React Native",
+    icon: <ReactLogo className="h-12 w-12" />,
+    description: "Building dynamic UIs for web and mobile with the React ecosystem.",
+  },
+  {
+    name: "Node.js & Express.js",
+    icon: <NodeLogo className="h-12 w-12" />,
+    description: "Creating scalable and efficient server-side applications and RESTful APIs.",
+  },
+  {
+    name: "MongoDB & MySQL",
+    icon: (
+      <div className="flex items-center gap-2">
+        <MongoDbLogo className="h-12 w-12" />
+        <MySqlLogo className="h-12 w-12" />
+      </div>
+    ),
+    description: "Skilled in both NoSQL and SQL database design and management.",
+  },
+  {
+    name: "Git",
+    icon: <GitLogo className="h-12 w-12" />,
+    description: "Proficient with version control for collaborative development workflows.",
+  },
+  {
+    name: "Postman",
+    icon: <PostmanLogo className="h-12 w-12" />,
+    description: "Experienced in API testing and development using Postman.",
+  },
+    {
+    name: "Expo",
+    icon: <ExpoLogo className="h-12 w-12" />,
+    description: "Developing and deploying cross-platform mobile apps with Expo.",
+  },
 ];
 
-const formSchema = z.object({
-  skillDescription: z.string().min(50, {
-    message: "Description must be at least 50 characters.",
-  }),
-});
-
 export function SkillsSection() {
-  const [skills, setSkills] = useState<Skill[]>(initialSkills);
-  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isEvaluating, setIsEvaluating] = useState(false);
-  const { toast } = useToast();
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { skillDescription: "" },
-  });
-
-  const onSelectSkill = (skill: Skill) => {
-    setSelectedSkill(skill);
-    form.reset({ skillDescription: skill.description });
-    setIsDialogOpen(true);
-  };
-
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!selectedSkill) return;
-    setIsEvaluating(true);
-    const result = await handleSkillEvaluation(values);
-    setIsEvaluating(false);
-
-    if (result) {
-      setSkills(prevSkills =>
-        prevSkills.map(skill =>
-          skill.name === selectedSkill.name
-            ? { ...skill, proficiency: result.strengthScore * 100, evaluation: result, description: values.skillDescription }
-            : skill
-        )
-      );
-      toast({
-        title: "Evaluation Complete!",
-        description: "Your skill proficiency has been updated.",
-      });
-      setIsDialogOpen(false);
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Evaluation Failed",
-        description: "Could not evaluate the skill description. Please try again.",
-      });
-    }
-  };
-
   return (
-    <>
-      <section id="skills" className="py-16 lg:py-24">
-        <div className="section-container">
-          <h2 className="section-heading">My Skills</h2>
-          <p className="section-subheading">An AI-powered interactive breakdown of my technical abilities. Describe your experience with a skill and let AI evaluate its proficiency.</p>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {skills.map((skill, index) => (
-              <Card key={skill.name} className="animate-fade-in" style={{animationDelay: `${index*100}ms`}}>
-                <CardHeader>
-                  <CardTitle className="flex justify-between items-center">
-                    <span>{skill.name}</span>
-                    <Button variant="outline" size="sm" onClick={() => onSelectSkill(skill)}>
-                      <Sparkles className="mr-2 h-4 w-4" />
-                      Rate Proficiency
-                    </Button>
-                  </CardTitle>
-                  <Progress value={skill.proficiency} className="w-full mt-2" />
-                </CardHeader>
-                <CardContent>
-                  {skill.evaluation ? (
-                     <CardDescription>{skill.evaluation.justification}</CardDescription>
-                  ) : (
-                    <CardDescription>Click 'Rate Proficiency' to get an AI-powered evaluation of the skill description.</CardDescription>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+    <section id="skills" className="py-16 lg:py-24">
+      <div className="section-container">
+        <h2 className="section-heading">My Skills</h2>
+        <p className="section-subheading">A look at the technologies I use to build modern, effective applications.</p>
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill, index) => (
+            <Card key={skill.name} className="flex flex-col items-center text-center animate-fade-in" style={{animationDelay: `${index*100}ms`}}>
+              <CardHeader className="items-center">
+                {skill.icon}
+                <CardTitle>{skill.name}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{skill.description}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
-      </section>
-
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Evaluate: {selectedSkill?.name}</DialogTitle>
-            <DialogDescription>
-              Describe your experience with this skill. The AI will analyze the coherence and strength of your description to rate your proficiency.
-            </DialogDescription>
-          </DialogHeader>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="skillDescription"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Skill Experience Description</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., 'I have built and deployed three production-level Next.js applications...'"
-                        className="min-h-[150px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <DialogFooter>
-                <Button type="submit" disabled={isEvaluating}>
-                  {isEvaluating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Evaluate with AI
-                </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </Dialog>
-    </>
+      </div>
+    </section>
   );
 }
