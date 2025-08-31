@@ -2,6 +2,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, GraduationCap, Trophy, Users } from "lucide-react";
 
 const timelineEvents = [
+    {
+    icon: <GraduationCap />,
+    date: "2022 - 2026",
+    title: "B.Tech in Computer Science - Sister Nivedita University",
+    description: "Specializing in IoT, Cybersecurity & Blockchain.",
+  },
   {
     icon: <Briefcase />,
     date: "2024",
@@ -13,12 +19,6 @@ const timelineEvents = [
     date: "Ongoing",
     title: "Community Volunteering",
     description: "Assisted in organizing college tech events and hackathons, and offline workshops.",
-  },
-  {
-    icon: <GraduationCap />,
-    date: "2022 - 2026",
-    title: "B.Tech in Computer Science - Sister Novedita University",
-    description: "Specializing in IoT, Cybersecurity & Blockchain.",
   },
 ];
 
