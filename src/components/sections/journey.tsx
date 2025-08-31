@@ -5,8 +5,8 @@ const timelineEvents = [
   {
     icon: <Briefcase />,
     date: "2024",
-    title: "Smart India Hackathon (SIH) Participation",
-    description: "Contributed to feasibility analysis and API integration for a health data management system. Collaborated with a cross-functional team to develop a strategic solution.",
+    title: "Hackathon Participant (SIH & more)",
+    description: "Actively participated in various hackathons, including the Smart India Hackathon (SIH), contributing to feasibility analysis and API integration for a health data management system.",
   },
     {
     icon: <Users />,
