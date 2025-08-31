@@ -42,7 +42,7 @@ export function AboutSection() {
                 {skills.map(skill => <Badge key={skill} variant="secondary" className="text-base px-3 py-1">{skill}</Badge>)}
               </div>
               <p className="mt-6 text-muted-foreground">
-                Passionate about research and innovation, particularly in secure systems, AI applications, and human-computer interaction. Eager to contribute to cutting-edge research projects.
+                Passionate about solving real-world problems through software and driving innovation, particularly in secure systems, AI applications, and human-computer interaction. Eager to contribute to cutting-edge projects that make a difference.
               </p>
             </CardContent>
           </Card>
