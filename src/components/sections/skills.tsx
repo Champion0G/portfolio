@@ -39,14 +39,14 @@ const skills = [
     description: "Creating scalable and efficient server-side applications and RESTful APIs.",
   },
   {
-    name: "MongoDB & MySQL",
-    icon: (
-      <div className="flex items-center gap-2">
-        <MongoDbLogo className="h-12 w-12" />
-        <MySqlLogo className="h-12 w-12" />
-      </div>
-    ),
-    description: "Skilled in both NoSQL and SQL database design and management.",
+    name: "MongoDB",
+    icon: <MongoDbLogo className="h-12 w-12" />,
+    description: "Skilled in NoSQL database design and management.",
+  },
+  {
+    name: "MySQL",
+    icon: <MySqlLogo className="h-12 w-12" />,
+    description: "Proficient with SQL database design and management."
   },
   {
     name: "Git",
