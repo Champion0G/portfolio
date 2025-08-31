@@ -24,6 +24,15 @@ const projects = [
     live: "#",
     github: "#",
   },
+  {
+    title: "Lexer-Tutor",
+    description: "A personal AI-powered programming tutor that makes learning to code intuitive and interactive. The platform combines AI tutoring with gamified learning experiences to adapt to your learning style.",
+    image: "https://picsum.photos/600/400?random=3",
+    imageHint: "AI tutor",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Genkit", "Google AI", "MongoDB"],
+    live: "#",
+    github: "#",
+  }
 ];
 
 export function ProjectsSection() {
