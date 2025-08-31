@@ -3,8 +3,8 @@ import Image from "next/image";
 
 const certifications = [
   {
-    name: "Full Stack Web Development",
-    issuer: "Online Course",
+    name: "Full Stack Web Development (MERN)",
+    issuer: "Apna College.com",
     image: "https://picsum.photos/100/100?random=5",
     imageHint: "web development",
   },
