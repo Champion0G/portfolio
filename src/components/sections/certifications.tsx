@@ -20,7 +20,7 @@ export function CertificationsSection() {
   return (
     <section id="certifications" className="py-16 lg:py-24 bg-secondary">
       <div className="section-container">
-        <h2 className="section-heading">Achievements & Certifications</h2>
+        <h2 className="section-heading">Certifications</h2>
         <p className="section-subheading">Recognitions of my dedication to continuous learning and professional development.</p>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, index) => (
