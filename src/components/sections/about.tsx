@@ -15,7 +15,7 @@ export function AboutSection() {
     <section id="about" className="py-16 lg:py-24 bg-secondary">
       <div className="section-container">
         <h2 className="section-heading">About Me</h2>
-        <p className="section-subheading">A highly motivated and detail-oriented computer science student specializing in IoT, Cybersecurity, and Blockchain.</p>
+        <p className="section-subheading">A passionate full-stack developer and computer science student with a knack for creating elegant and efficient solutions.</p>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           <Card className="md:col-span-1 flex flex-col items-center text-center animate-fade-in">
             <CardHeader>
