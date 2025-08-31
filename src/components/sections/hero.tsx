@@ -42,7 +42,7 @@ export function HeroSection() {
             <Typewriter text="Hi, I'm Ayush Kumar Singh." />
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground md:text-xl">
-             A highly motivated and detail-oriented computer science student specializing in IoT, Cybersecurity, and Blockchain.
+             A highly motivated and detail-oriented full stack developer.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg" className="font-bold">
