@@ -9,7 +9,7 @@ const certifications = [
     imageHint: "web development",
   },
   {
-    name: "AWS Cloud Technician Essentials",
+    name: "AWS Cloud Technical Essentials",
     issuer: "Amazon Web Services",
     image: "https://picsum.photos/100/100?random=7",
     imageHint: "cloud logo",
