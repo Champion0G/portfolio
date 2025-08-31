@@ -9,10 +9,10 @@ const certifications = [
     imageHint: "web development",
   },
   {
-    name: "Smart India Hackathon (SIH) Participant",
-    issuer: "Government of India",
-    image: "https://picsum.photos/100/100?random=6",
-    imageHint: "hackathon logo"
+    name: "AWS Cloud Technician Essentials",
+    issuer: "Amazon Web Services",
+    image: "https://picsum.photos/100/100?random=7",
+    imageHint: "cloud logo",
   },
 ];
 
